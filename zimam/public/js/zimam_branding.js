@@ -93,9 +93,31 @@
 // 0.19.0 — هوية المؤسسة بعد الدخول: شعارها واسمها في رأس الشريط، وشعارها الكامل أعلى مساحة العمل الرئيسية.
 // البيانات من boot.zimam.brand (setup/brand.py)؛ بلا brand لا يتغير شيء. مراقبة دورية خفيفة لأن سطح المكتب يعيد الرسم.
 (function () {
+	// 0.19.1 — نصوص يرسمها سطح المكتب من خارج بيانات الإقلاع (عنوان مساحة العمل، رابط البطاقة، أيقونة سطح المكتب).
+	// محصورة بعناصر الواجهة هذه فلا تمس بيانات السجلات، ولا تعمل في وضع تحرير المساحة كي لا يُحفظ التبديل.
+	var PLATFORM = "زِمام", KEEP = "منصة " + PLATFORM;
+	var CHROME = ".ce-header, .link-item, .icon-title, .widget-title";
+	function swap(text, name) {
+		return !text || text.indexOf(PLATFORM) === -1 || text.indexOf(KEEP) !== -1 ? text : text.split(PLATFORM).join(name);
+	}
+	function renameChrome(name) {
+		document.querySelectorAll(CHROME).forEach(function (el) {
+			if (el.closest(".edit-mode, [contenteditable='true']")) return;
+			var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), node, next;
+			while ((node = walker.nextNode())) {
+				next = swap(node.nodeValue, name);
+				if (next !== node.nodeValue) node.nodeValue = next;
+			}
+			["title", "data-original-title"].forEach(function (attr) {
+				var value = el.getAttribute(attr), renamed = swap(value, name);
+				if (renamed !== value) el.setAttribute(attr, renamed);
+			});
+		});
+	}
 	function apply() {
 		var brand = window.frappe && frappe.boot && frappe.boot.zimam && frappe.boot.zimam.brand;
 		if (!brand) return;
+		renameChrome(brand.name);
 		if (brand.mark) {
 			document.querySelectorAll(".shell-header .header-logo img, .sidebar-header .header-logo img").forEach(function (img) {
 				if (img.getAttribute("src") !== brand.mark) { img.setAttribute("src", brand.mark); img.setAttribute("alt", brand.name); }
