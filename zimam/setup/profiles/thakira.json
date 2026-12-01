@@ -1,4 +1,5 @@
 {
+ "brand": {"name": "مركز ذاكرة عُمان", "logo": "thakira-logo.png", "mark": "thakira-mark.png"},
  "print": {"letterhead_title": "مؤسسة ذاكرة عُمان", "letterhead_image": "thakira-header.png", "letterhead_footer_image": "thakira-footer-v2.png"},
  "institution": {
   "name": "مركز ذاكرة عُمان",

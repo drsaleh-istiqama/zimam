@@ -89,3 +89,35 @@
 	}
 	setInterval(fit, 3000);
 })();
+
+// 0.19.0 — هوية المؤسسة بعد الدخول: شعارها واسمها في رأس الشريط، وشعارها الكامل أعلى مساحة العمل الرئيسية.
+// البيانات من boot.zimam.brand (setup/brand.py)؛ بلا brand لا يتغير شيء. مراقبة دورية خفيفة لأن سطح المكتب يعيد الرسم.
+(function () {
+	function apply() {
+		var brand = window.frappe && frappe.boot && frappe.boot.zimam && frappe.boot.zimam.brand;
+		if (!brand) return;
+		if (brand.mark) {
+			document.querySelectorAll(".shell-header .header-logo img, .sidebar-header .header-logo img").forEach(function (img) {
+				if (img.getAttribute("src") !== brand.mark) { img.setAttribute("src", brand.mark); img.setAttribute("alt", brand.name); }
+			});
+		}
+		document.querySelectorAll(".shell-header .header-title").forEach(function (el) {
+			if (el.textContent.trim() !== brand.name) el.textContent = brand.name;
+		});
+		var old = document.getElementById("zimam-brand-banner");
+		var route = (document.body.getAttribute("data-route") || "").toLowerCase();
+		var host = route === "workspaces/zimam" && brand.logo &&
+			Array.prototype.filter.call(document.querySelectorAll(".layout-main-section"), function (el) { return el.offsetParent !== null; })[0];
+		if (!host) { if (old) old.remove(); return; }
+		if (old && old.parentNode === host.parentNode) return;
+		if (old) old.remove();
+		var banner = document.createElement("div");
+		banner.id = "zimam-brand-banner";
+		var img = document.createElement("img");
+		img.src = brand.logo;
+		img.alt = brand.name;
+		banner.appendChild(img);
+		host.parentNode.insertBefore(banner, host);
+	}
+	setInterval(apply, 800);
+})();

@@ -87,12 +87,14 @@ scheduler_events = {
 from zimam import __version__ as _v  # noqa: E402
 
 app_include_js = [f"/assets/zimam/js/zimam_branding.js?v={_v}", f"/assets/zimam/js/zimam_scan.js?v={_v}"]  # رقم الإصدار يمنع المتصفح من خدمة نسخة قديمة بعد النشر
-app_include_css = ["/assets/zimam/css/zimam-desk.css"]
+app_include_css = [f"/assets/zimam/css/zimam-desk.css?v={_v}"]
 web_include_css = ["/assets/zimam/css/zimam-web.css"]
 
 # الصفحة الرسمية (صفحة الهبوط) وشاشة الدخول
 home_page = "login"  # الواجهة الرسمية = شاشة الدخول فقط (بقرار د. صالح 2026-09-20)؛ صفحة التعريف تبقى على /zimam-home
 boot_session = "zimam.setup.boot.boot_session"
+# اسم المؤسسة وشعارها بعد الدخول (ملفات التعريف التي تحوي brand)؛ شاشة الدخول والتحميل تبقى لزِمام (0.19.0)
+extend_bootinfo = ["zimam.setup.brand.extend_bootinfo"]
 # بعد الدخول: مساحة زِمام مباشرة (لا شاشة أيقونات سطح المكتب) — بقرار د. صالح 2026-09-21
 on_session_creation = "zimam.setup.boot.on_session_creation"
 website_context = {"footer_powered": "يعمل هذا الموقع من خلال منصة زِمام", "splash_image": "/assets/zimam/images/zimam-logo.png"}
