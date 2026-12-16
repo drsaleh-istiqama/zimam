@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-09-17 15:30:00.000000",
+ "creation": "2026-09-17 18:30:00.000000",
  "doctype": "DocType",
  "docstatus": 0,
  "editable_grid": 1,
@@ -33,6 +33,28 @@
   "setup_cost",
   "cb5",
   "speed_per_hour",
+  "sb_warranty",
+  "serial_number",
+  "warranty_provider",
+  "warranty_start",
+  "warranty_end",
+  "cb_w1",
+  "warranty_document",
+  "sb_maintenance",
+  "maintenance_provider",
+  "maintenance_contract_no",
+  "maintenance_contact",
+  "maintenance_cost",
+  "cb_m1",
+  "maintenance_start",
+  "maintenance_end",
+  "maintenance_document",
+  "sb_reminders",
+  "responsible",
+  "cb_r1",
+  "expiry_reminder_days",
+  "warranty_reminder_sent_on",
+  "maintenance_reminder_sent_on",
   "sb_notes",
   "notes"
  ],
@@ -185,6 +207,130 @@
    "description": "لتقدير ساعات الإنتاج ومدة التسليم"
   },
   {
+   "fieldname": "sb_warranty",
+   "fieldtype": "Section Break",
+   "label": "الضمان",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "serial_number",
+   "fieldtype": "Data",
+   "label": "الرقم التسلسلي للآلة"
+  },
+  {
+   "fieldname": "warranty_provider",
+   "fieldtype": "Data",
+   "label": "جهة الضمان"
+  },
+  {
+   "fieldname": "warranty_start",
+   "fieldtype": "Date",
+   "label": "بداية الضمان"
+  },
+  {
+   "fieldname": "warranty_end",
+   "fieldtype": "Date",
+   "label": "انتهاء الضمان",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb_w1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "warranty_document",
+   "fieldtype": "Attach",
+   "label": "وثيقة الضمان"
+  },
+  {
+   "fieldname": "sb_maintenance",
+   "fieldtype": "Section Break",
+   "label": "عقد الصيانة",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "maintenance_provider",
+   "fieldtype": "Data",
+   "label": "شركة الصيانة"
+  },
+  {
+   "fieldname": "maintenance_contract_no",
+   "fieldtype": "Data",
+   "label": "رقم العقد"
+  },
+  {
+   "fieldname": "maintenance_contact",
+   "fieldtype": "Data",
+   "label": "هاتف/جهة الاتصال للصيانة"
+  },
+  {
+   "fieldname": "maintenance_cost",
+   "fieldtype": "Currency",
+   "label": "قيمة العقد"
+  },
+  {
+   "fieldname": "cb_m1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "maintenance_start",
+   "fieldtype": "Date",
+   "label": "بداية العقد"
+  },
+  {
+   "fieldname": "maintenance_end",
+   "fieldtype": "Date",
+   "label": "انتهاء العقد",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "maintenance_document",
+   "fieldtype": "Attach",
+   "label": "نسخة العقد"
+  },
+  {
+   "fieldname": "sb_reminders",
+   "fieldtype": "Section Break",
+   "label": "تنبيه الانتهاء"
+  },
+  {
+   "fieldname": "responsible",
+   "fieldtype": "Link",
+   "label": "المسؤول عن المتابعة",
+   "options": "User",
+   "description": "يصله التنبيه مع مدير المؤسسة ومدير الذراع"
+  },
+  {
+   "fieldname": "cb_r1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "expiry_reminder_days",
+   "fieldtype": "Int",
+   "label": "التنبيه قبل الانتهاء (أيام)",
+   "default": 30,
+   "description": "يتكرر أسبوعيًا حتى الانتهاء"
+  },
+  {
+   "fieldname": "warranty_reminder_sent_on",
+   "fieldtype": "Date",
+   "label": "آخر تنبيه ضمان",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "maintenance_reminder_sent_on",
+   "fieldtype": "Date",
+   "label": "آخر تنبيه صيانة",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1
+  },
+  {
    "fieldname": "sb_notes",
    "fieldtype": "Section Break",
    "label": "ملاحظات"
@@ -198,7 +344,7 @@
  "idx": 0,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-09-17 15:30:00.000000",
+ "modified": "2026-09-17 18:30:00.000000",
  "modified_by": "Administrator",
  "module": "Zimam Core",
  "name": "Print Machine",

@@ -300,9 +300,13 @@ def get_catalog():
 		t["finishing"] = frappe.get_all("Print Template Finishing", filters={"parent": t.name, "parenttype": "Print Product Template"},
 			fields=["finishing_service", "applies_to", "qty_per_copy"], order_by="idx")
 	ps = settings_dict()
+	machines = frappe.get_all("Print Machine", filters={"is_active": 1}, fields=["*"], order_by="machine_type, machine_name")
+	for m in machines:  # بيانات الضمان وعقد الصيانة ليست من شأن صفحة التسعير
+		for k in [k for k in m if k.startswith(("warranty_", "maintenance_")) or k in ("serial_number", "responsible")]:
+			m.pop(k)
 	return {
 		"papers": frappe.get_all("Paper Stock", filters={"is_active": 1}, fields=["*"], order_by="category, gsm, stock_name"),
-		"machines": frappe.get_all("Print Machine", filters={"is_active": 1}, fields=["*"], order_by="machine_type, machine_name"),
+		"machines": machines,
 		"finishing": frappe.get_all("Finishing Service", filters={"is_active": 1}, fields=["*"], order_by="category, service_name"),
 		"templates": templates,
 		"settings": {k: ps.get(k) for k in SETTING_KEYS},

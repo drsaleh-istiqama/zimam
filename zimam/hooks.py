@@ -74,6 +74,8 @@ scheduler_events = {
 		"zimam.zimam_charity.doctype.sponsorship.sponsorship.generate_dues",
 		# المطبعة: عروض الأسعار المُرسلة التي تجاوزت «صالح حتى» تصير منتهية الصلاحية
 		"zimam.zimam_core.doctype.print_estimate.print_estimate.expire_estimates",
+		# آلات الطباعة: تنبيه قبل انتهاء الضمان أو عقد الصيانة
+		"zimam.zimam_core.doctype.print_machine.print_machine.send_expiry_reminders",
 		# التحصيل: ملخص يومي واحد بالفواتير المتأخرة ووعود السداد الحالّة (يُعطَّل من إعدادات زِمام)
 		"zimam.zimam_core.doctype.collection_followup.collection_followup.send_overdue_reminders",
 		# الإشعارات المالية: استحقاق قريب + صناديق نزل رصيدها عن حدّها (ملخص واحد لكل نوع)
