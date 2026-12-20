@@ -301,8 +301,8 @@ def get_catalog():
 			fields=["finishing_service", "applies_to", "qty_per_copy"], order_by="idx")
 	ps = settings_dict()
 	machines = frappe.get_all("Print Machine", filters={"is_active": 1}, fields=["*"], order_by="machine_type, machine_name")
-	for m in machines:  # بيانات الضمان وعقد الصيانة ليست من شأن صفحة التسعير
-		for k in [k for k in m if k.startswith(("warranty_", "maintenance_")) or k in ("serial_number", "responsible")]:
+	for m in machines:  # بيانات الضمان والصيانة والشراء ليست من شأن صفحة التسعير
+		for k in [k for k in m if k.startswith(("warranty_", "maintenance_", "purchase_", "installments_")) or k in ("serial_number", "responsible")]:
 			m.pop(k)
 	return {
 		"papers": frappe.get_all("Paper Stock", filters={"is_active": 1}, fields=["*"], order_by="category, gsm, stock_name"),

@@ -36,7 +36,7 @@ doctype_js = {
 	"Sales Invoice": "public/js/sales_invoice_zimam.js",  # زر طباعة الفاتورة بالنموذج العربي (0.14.0)
 }
 
-jinja = {"methods": ["zimam.utils.hijri_str"]}
+jinja = {"methods": ["zimam.utils.hijri_str", "zimam.utils.quote_asset"]}
 
 doc_events = {
 	"Employee": {
@@ -54,7 +54,7 @@ doc_events = {
 		"on_cancel": "zimam.integrations.selling.sales_invoice_on_cancel",
 	},
 	"Quotation": {
-		"on_submit": "zimam.integrations.selling.quotation_on_submit",
+		"on_submit": ["zimam.integrations.selling.quotation_on_submit", "zimam.setup.print_layer.attach_pdf"],
 		"on_update_after_submit": "zimam.integrations.selling.quotation_on_update_after_submit",
 		"on_cancel": "zimam.integrations.selling.quotation_on_cancel",
 	},

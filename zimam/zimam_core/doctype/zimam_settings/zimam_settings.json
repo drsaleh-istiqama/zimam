@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-09-17 15:30:00.000000",
+ "creation": "2026-09-17 19:30:00.000000",
  "doctype": "DocType",
  "docstatus": 0,
  "editable_grid": 1,
@@ -54,7 +54,15 @@
   "cb_col2",
   "due_soon_days",
   "section_9",
-  "show_other_systems"
+  "show_other_systems",
+  "sb_quote_print",
+  "quote_stamp",
+  "quote_signature",
+  "cb_q1",
+  "quote_signatory_name",
+  "quote_signatory_title",
+  "quote_tax_number",
+  "quote_bank_details"
  ],
  "fields": [
   {
@@ -333,12 +341,54 @@
    "fieldtype": "Check",
    "label": "إظهار أنظمة ERPNext الأخرى في شاشة التطبيقات",
    "description": "افتراضيًا تظهر زِمام وحدها (المحاسبة والموارد البشرية وغيرهما تبقى داخل زِمام حسب الصلاحيات). فعّله لإظهار بقية التطبيقات"
+  },
+  {
+   "fieldname": "sb_quote_print",
+   "fieldtype": "Section Break",
+   "label": "ختم وبيانات عرض السعر"
+  },
+  {
+   "fieldname": "quote_stamp",
+   "fieldtype": "Attach Image",
+   "label": "الختم الإلكتروني",
+   "description": "يُطبع على عرض السعر المعتمد وحده. ارفعه ملفًا خاصًا بخلفية شفافة"
+  },
+  {
+   "fieldname": "quote_signature",
+   "fieldtype": "Attach Image",
+   "label": "توقيع المفوَّض",
+   "description": "يُطبع على عرض السعر المعتمد وحده"
+  },
+  {
+   "fieldname": "cb_q1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "quote_signatory_name",
+   "fieldtype": "Data",
+   "label": "اسم المفوَّض بالتوقيع"
+  },
+  {
+   "fieldname": "quote_signatory_title",
+   "fieldtype": "Data",
+   "label": "صفته"
+  },
+  {
+   "fieldname": "quote_tax_number",
+   "fieldtype": "Data",
+   "label": "الرقم الضريبي (إن وُجد)"
+  },
+  {
+   "fieldname": "quote_bank_details",
+   "fieldtype": "Small Text",
+   "label": "الحساب البنكي للتحويل"
   }
  ],
  "idx": 0,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-09-17 15:30:00.000000",
+ "modified": "2026-09-17 19:30:00.000000",
  "modified_by": "Administrator",
  "module": "Zimam Core",
  "name": "Zimam Settings",

@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-09-17 15:30:00.000000",
+ "creation": "2026-09-17 19:30:00.000000",
  "doctype": "DocType",
  "docstatus": 0,
  "editable_grid": 1,
@@ -27,6 +27,7 @@
   "branch",
   "cost_center",
   "disbursement_request",
+  "print_machine",
   "section_2",
   "payment_method",
   "fund",
@@ -194,6 +195,14 @@
    "options": "Disbursement Request",
    "read_only": 1,
    "no_copy": 1
+  },
+  {
+   "fieldname": "print_machine",
+   "fieldtype": "Link",
+   "label": "آلة الطباعة (إن كان الصرف يخصّها)",
+   "options": "Print Machine",
+   "allow_on_submit": 1,
+   "in_standard_filter": 1
   },
   {
    "fieldname": "section_2",
@@ -384,7 +393,7 @@
  "idx": 0,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-09-17 15:30:00.000000",
+ "modified": "2026-09-17 19:30:00.000000",
  "modified_by": "Administrator",
  "module": "Zimam Core",
  "name": "Payment Voucher",

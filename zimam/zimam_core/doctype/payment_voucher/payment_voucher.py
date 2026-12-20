@@ -11,6 +11,7 @@ from frappe.utils import flt, now_datetime, nowdate
 
 from zimam.utils import cancel_linked, hijri_str
 from zimam.utils import get_settings, parent_company
+from zimam.zimam_core.doctype.print_machine.print_machine import check_voucher_machine, sync_installments
 from zimam.zimam_core.finance import fund_account, make_journal_entry, update_project_spent
 
 # الإشعارات وصندوق «الإجراءات» لأصحاب المرحلة التالية يتولاهما Frappe نفسه (Workflow Action + بريد) حين يكون send_email_alert مفعَّلًا في سير العمل
@@ -43,6 +44,11 @@ class PaymentVoucher(Document):
 		if self.allocations and abs(total - flt(self.amount)) > 0.0005:
 			frappe.throw(_("مجموع الأوعية المموِّلة ({0}) لا يساوي مبلغ السند ({1})").format(total, self.amount))
 		self.stamp_stage()
+		if not self.is_new():
+			check_voucher_machine(self)
+
+	def before_update_after_submit(self):
+		check_voucher_machine(self)
 
 	def stamp_stage(self):
 		"""توقيع كل مرحلة باسم من نفّذها ووقتها (يُقارن بالحالة المحفوظة)."""
@@ -70,6 +76,7 @@ class PaymentVoucher(Document):
 				self.db_set("paid_on", nowdate())
 			self.db_set("journal_entry", self.make_journal_entry())
 			update_project_spent(self.project)
+		sync_installments(self)
 
 	def on_submit(self):
 		# الترحيل لا يقع إلا عبر انتقال «اعتماد» في سير العمل (docstatus 1 = جاهز للدفع)
@@ -81,6 +88,7 @@ class PaymentVoucher(Document):
 		cancel_linked("Journal Entry", self.journal_entry)
 		self.db_set("workflow_state", "ملغى")
 		update_project_spent(self.project)
+		sync_installments(self)
 
 	def make_journal_entry(self):
 		credit_account, fund_company = fund_account(self.fund)

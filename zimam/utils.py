@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
 """أدوات مشتركة لزِمام."""
+import base64
+import mimetypes
+
 import frappe
 from frappe import _
 from frappe.utils import flt, getdate
@@ -205,3 +208,22 @@ def notify_roles(roles, subject, message, reference_doctype=None, reference_name
 		frappe.sendmail(recipients=list(enabled), subject=subject, message=message,
 			reference_doctype=reference_doctype, reference_name=reference_name, now=False)
 	return list(enabled)
+
+
+def quote_asset(fieldname):
+	"""ختم عرض السعر أو توقيعه من إعدادات زِمام بصيغة data URI: الملف خاص ولا يقرأ مُعدّ العرض الإعدادات، فيُضمَّن في الصفحة.
+	مقصورة على الحقلين، وأي تعذّر يُخرج العرض بلا الصورة."""
+	if fieldname not in ("quote_stamp", "quote_signature"):
+		return ""
+	url = frappe.db.get_single_value("Zimam Settings", fieldname)
+	mime = mimetypes.guess_type(url or "")[0] or ""
+	if not mime.startswith("image/"):
+		return ""
+	try:
+		content = frappe.get_doc("File", {"file_url": url}).get_content()
+	except Exception:
+		frappe.log_error(title=f"zimam: {fieldname} تعذّرت قراءته")
+		return ""
+	if isinstance(content, str):
+		content = content.encode("utf-8")
+	return f"data:{mime};base64,{base64.b64encode(content).decode()}"

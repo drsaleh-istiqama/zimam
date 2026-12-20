@@ -4,12 +4,12 @@
 - ترويسة «Company Letterhead - Grey» الافتراضية في ERPNext تُطبع فوق سندات المؤسسة؛ نُنشئ بدلها ترويسة باسم المؤسسة
   (من `print.letterhead_title` في ملف التعريف، وإلا اسم الشركة الأم) ونجعلها الافتراضية. خلفية الورق الرسمي: ضع الصورة في
   `public/images/letterheads/<اسم الملف>` وأشر إليها في `print.letterhead_image`؛ بلا صورة تُطبع ترويسة نصية باسم المؤسسة.
-- النموذج الافتراضي لقيد الدفع وفاتورة المبيعات هو نموذج زِمام (Property Setter) بدل Monochrome/Standard.
-- عند اعتماد قيد الدفع أو الفاتورة يُحفظ PDF بنموذج زِمام مرفقًا خاصًا بالمستند (`attach_pdf`)؛ لا يفشل الاعتماد أبدًا بسببه.
+- النموذج الافتراضي لقيد الدفع وفاتورة المبيعات وعرض السعر هو نموذج زِمام (Property Setter) بدل Monochrome/Standard.
+- عند اعتماد قيد الدفع أو الفاتورة أو عرض السعر يُحفظ PDF بنموذج زِمام مرفقًا خاصًا بالمستند (`attach_pdf`)؛ لا يفشل الاعتماد أبدًا بسببه.
 """
 import frappe
 
-DEFAULT_FORMATS = {"Payment Entry": "Receipt Voucher Form", "Sales Invoice": "Sales Invoice Form"}
+DEFAULT_FORMATS = {"Payment Entry": "Receipt Voucher Form", "Sales Invoice": "Sales Invoice Form", "Quotation": "Quotation Form"}
 GREY = "Company Letterhead - Grey"
 
 

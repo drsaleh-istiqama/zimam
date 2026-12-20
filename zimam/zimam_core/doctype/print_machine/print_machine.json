@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-09-17 18:30:00.000000",
+ "creation": "2026-09-17 19:30:00.000000",
  "doctype": "DocType",
  "docstatus": 0,
  "editable_grid": 1,
@@ -55,6 +55,20 @@
   "expiry_reminder_days",
   "warranty_reminder_sent_on",
   "maintenance_reminder_sent_on",
+  "sb_purchase",
+  "purchase_vendor",
+  "purchase_date",
+  "cb_b1",
+  "purchase_price",
+  "purchase_contract",
+  "sb_installments",
+  "installments",
+  "sb_installment_totals",
+  "installments_total",
+  "cb_t1",
+  "installments_paid",
+  "cb_t2",
+  "installments_remaining",
   "sb_notes",
   "notes"
  ],
@@ -331,6 +345,84 @@
    "no_copy": 1
   },
   {
+   "fieldname": "sb_purchase",
+   "fieldtype": "Section Break",
+   "label": "الشراء والأقساط",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "purchase_vendor",
+   "fieldtype": "Data",
+   "label": "المورّد"
+  },
+  {
+   "fieldname": "purchase_date",
+   "fieldtype": "Date",
+   "label": "تاريخ الشراء"
+  },
+  {
+   "fieldname": "cb_b1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "purchase_price",
+   "fieldtype": "Currency",
+   "label": "قيمة الشراء"
+  },
+  {
+   "fieldname": "purchase_contract",
+   "fieldtype": "Attach",
+   "label": "عقد الشراء"
+  },
+  {
+   "fieldname": "sb_installments",
+   "fieldtype": "Section Break",
+   "label": ""
+  },
+  {
+   "fieldname": "installments",
+   "fieldtype": "Table",
+   "label": "الأقساط",
+   "options": "Machine Installment"
+  },
+  {
+   "fieldname": "sb_installment_totals",
+   "fieldtype": "Section Break",
+   "label": ""
+  },
+  {
+   "fieldname": "installments_total",
+   "fieldtype": "Currency",
+   "label": "إجمالي الأقساط",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_t1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "installments_paid",
+   "fieldtype": "Currency",
+   "label": "المدفوع",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_t2",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "installments_remaining",
+   "fieldtype": "Currency",
+   "label": "المتبقي",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
    "fieldname": "sb_notes",
    "fieldtype": "Section Break",
    "label": "ملاحظات"
@@ -343,8 +435,13 @@
  ],
  "idx": 0,
  "index_web_pages_for_search": 1,
- "links": [],
- "modified": "2026-09-17 18:30:00.000000",
+ "links": [
+  {
+   "link_doctype": "Payment Voucher",
+   "link_fieldname": "print_machine"
+  }
+ ],
+ "modified": "2026-09-17 19:30:00.000000",
  "modified_by": "Administrator",
  "module": "Zimam Core",
  "name": "Print Machine",

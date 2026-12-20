@@ -5,9 +5,10 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import cint, getdate, nowdate
+from frappe.utils import cint, flt, getdate, nowdate
 
 from zimam.utils import notify_roles
+from zimam.zimam_core.machine_installments import over_allocated, summarize
 from zimam.zimam_core.machine_reminders import reminder_due
 
 # (تاريخ البدء، تاريخ الانتهاء، حقل آخر تنبيه، التسمية، جهة التقديم)
@@ -26,6 +27,57 @@ class PrintMachine(Document):
 			# تجديد الضمان أو العقد يعيد دورة التنبيه من أولها
 			if before and str(before.get(end) or "") != str(self.get(end) or ""):
 				self.set(sent_on, None)
+		self.validate_installments()
+
+	def validate_installments(self):
+		"""سند الصرف المربوط هو مرجع «مدفوع»: يُحتسب القسط مدفوعًا حين يُسجَّل دفع سنده لا بعلامة يدوية."""
+		amounts = {}
+		for row in self.get("installments") or []:
+			if flt(row.amount) <= 0:
+				frappe.throw(_("القسط في السطر {0}: المبلغ يجب أن يكون أكبر من صفر").format(row.idx))
+			if not row.payment_voucher:
+				continue
+			v = frappe.db.get_value("Payment Voucher", row.payment_voucher,
+				["amount", "print_machine", "workflow_state", "paid_on", "docstatus"], as_dict=True)
+			if not v or v.docstatus == 2:
+				frappe.throw(_("القسط في السطر {0}: سند الصرف {1} ملغى أو غير موجود").format(row.idx, row.payment_voucher))
+			if v.print_machine != self.name:
+				frappe.throw(_("القسط في السطر {0}: اختر هذه الآلة في سند الصرف {1} أولًا").format(row.idx, row.payment_voucher))
+			amounts[row.payment_voucher] = v.amount
+			row.is_paid = 1 if v.workflow_state == "مدفوع" else 0
+			row.paid_on = v.paid_on if row.is_paid else None
+		rows = [r.as_dict() for r in self.get("installments") or []]
+		for voucher, linked in over_allocated(rows, amounts).items():
+			frappe.throw(_("الأقساط المربوطة بالسند {0} مجموعها {1} ويزيد على مبلغه").format(voucher, linked))
+		self.installments_total, self.installments_paid, self.installments_remaining = summarize(rows)
+
+
+def check_voucher_machine(voucher):
+	"""لا يُغيَّر في السند ما يناقض أقساطًا مربوطة به: لا آلة أخرى ولا مبلغ أقل من مجموعها."""
+	rows = frappe.get_all("Machine Installment", filters={"payment_voucher": voucher.name, "parenttype": "Print Machine"}, fields=["parent", "amount"])
+	for r in rows:
+		if r.parent != voucher.print_machine:
+			frappe.throw(_("السند مربوط بأقساط الآلة «{0}»؛ أزل الربط من جدول أقساطها أولًا").format(r.parent))
+	if over_allocated([{"payment_voucher": voucher.name, "amount": r.amount} for r in rows], {voucher.name: voucher.amount}):
+		frappe.throw(_("مبلغ السند أقل من مجموع الأقساط المربوطة به"))
+
+
+def sync_installments(voucher):
+	"""يُستدعى عند دفع سند الصرف أو إلغائه: يحدّث أقساطه ومجاميع آلاتها دون إعادة حفظ الآلة (فلا يتعطّل الدفع بحقل ناقص فيها)."""
+	rows = frappe.get_all("Machine Installment", filters={"payment_voucher": voucher.name, "parenttype": "Print Machine"}, fields=["name", "parent"])
+	if not rows:
+		return
+	cancelled = voucher.docstatus == 2
+	paid = voucher.docstatus == 1 and voucher.workflow_state == "مدفوع"
+	for r in rows:
+		values = {"is_paid": 1 if paid else 0, "paid_on": (voucher.paid_on or nowdate()) if paid else None}
+		if cancelled:
+			values["payment_voucher"] = None  # يبقى القسط مستحقًا ويمكن ربطه بالسند البديل
+		frappe.db.set_value("Machine Installment", r.name, values)
+	for machine in {r.parent for r in rows}:
+		total, done, remaining = summarize(frappe.get_all("Machine Installment",
+			filters={"parent": machine, "parenttype": "Print Machine"}, fields=["amount", "is_paid"]))
+		frappe.db.set_value("Print Machine", machine, {"installments_total": total, "installments_paid": done, "installments_remaining": remaining})
 
 
 def send_expiry_reminders():
